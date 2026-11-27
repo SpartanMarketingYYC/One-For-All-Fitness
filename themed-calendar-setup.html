@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One For All Fitness · Themed Google calendar setup</title>
+<style>:root{color-scheme:dark;font-family:"Segoe UI",Arial,sans-serif;font-size:18px;color:#f4f5f7;background:#101114}*{box-sizing:border-box}body{margin:0;background:linear-gradient(#101114d9,#101114f5),url('assets/stone.png') center/cover fixed}main{max-width:1000px;margin:auto;padding:32px 24px 72px}header{display:flex;align-items:center;gap:30px;border-bottom:1px solid #ffffff28;padding-bottom:24px}header img{width:180px;height:auto}.eyebrow{font-size:14px;letter-spacing:2px;color:#ff6769;font-weight:800;text-transform:uppercase}h1{font-size:2.1rem;line-height:1.15;margin:8px 0 14px}h2{font-size:1.3rem;margin:0 0 16px}p,li{line-height:1.65;color:#c9ccd3}section{padding:24px;margin:24px 0;background:#191b21;border:1px solid #ffffff25;border-left:3px solid #f53436}a{color:#ff8587;text-underline-offset:4px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}.actions a,button{font:inherit;font-weight:700;background:#ec3337;color:#fff;border:0;padding:13px 18px;text-decoration:none;border-radius:3px;cursor:pointer}.actions a.secondary{background:#2c3039}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid #ff7d80;outline-offset:4px}textarea{width:100%;min-height:260px;padding:14px;background:#0b0c10;color:#dce0e8;border:1px solid #565b68;font:14px/1.5 Consolas,monospace;resize:vertical;margin:14px 0}code{font:16px Consolas,monospace;word-break:break-word;color:#fff}.note{padding:14px 18px;background:#262a33;border:1px solid #4b5260}.copy-status{font-size:14px;min-height:1.4em;color:#c3ccd9}details{margin-top:16px}summary{cursor:pointer;color:#e9ebef;font-weight:600}footer{font-size:14px;line-height:1.6;color:#aaaeb8}@media(max-width:600px){main{padding:24px 16px}header{display:block}header img{width:150px;margin-bottom:16px}h1{font-size:1.8rem}section{padding:18px}}</style></head>
+<body><main><header><img src="assets/logo-transparent.png" alt="One For All Fitness"><div><div class="eyebrow">One-time calendar connection</div><h1>The gym theme.<br>Google event data.</h1><p>Staff keep using Google Calendar. The board draws the current week plus three weeks and event detail boxes in its own design.</p></div></header>
+<p class="note"><strong>The design is ready; the event feed still needs to be deployed by the calendar owner.</strong> An embed link displays Google's widget. This small read-only feed supplies event data for the original theme instead. No API key is required.</p>
+<div class="actions"><a href="https://script.google.com/home/start" target="_blank" rel="noopener noreferrer">Open Google Apps Script</a><a class="secondary" href="index.html?settings=calendar">Open board settings</a></div>
+<section><h2>Create the feed project</h2><p>On a computer, sign in to the Google account that owns <strong>oneforallfitnessyyc@gmail.com</strong>. Create a new Apps Script project named <strong>One For All Calendar Feed</strong>.</p><p>Replace the contents of <code>Code.gs</code> with the script below, then save. Its calendar ID is already filled in.</p><button type="button" data-copy="feedCode">Copy feed script</button><p class="copy-status" id="feedCodeStatus" role="status"></p><details><summary>View the feed script</summary><textarea id="feedCode" readonly spellcheck="false" aria-label="Google Apps Script feed source">/**
+ * ONE FOR ALL FITNESS — READ-ONLY PUBLIC EVENT FEED
+ * Paste into a new Google Apps Script project owned by the gym calendar owner.
+ * Deploy as a Web app, execute as Me, access Anyone. See themed-calendar-setup.html.
+ * Metadata comes ONLY from Google's public iCal feed. CalendarApp supplies dates
+ * and expanded recurrence instances; owner-only titles/descriptions are never read.
+ */
+const OFA_CALENDAR_ID = 'oneforallfitnessyyc@gmail.com';
+const OFA_TIME_ZONE = 'America/Edmonton';
+
+function doGet(e) {
+  const callback = String((e &amp;&amp; e.parameter &amp;&amp; e.parameter.callback) || '');
+  if (callback &amp;&amp; !/^ofaCalendar_[A-Za-z0-9_]{1,90}$/.test(callback)) return ContentService.createTextOutput('{"ok":false,"error":"Invalid callback"}').setMimeType(ContentService.MimeType.JSON);
+  let result;
+  try { result = readPublicGymEvents_(); }
+  catch (error) { result = {ok:false,error:String(error.message || 'The public calendar feed is unavailable.')}; }
+  const json = JSON.stringify(result).replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
+  return ContentService.createTextOutput(callback ? callback+'('+json+');' : json).setMimeType(callback ? ContentService.MimeType.JAVASCRIPT : ContentService.MimeType.JSON);
+}
+
+function readPublicGymEvents_() {
+  const cache = CacheService.getScriptCache();
+  const cacheKey = 'ofa-public-v1-'+Utilities.formatDate(new Date(),OFA_TIME_ZONE,'yyyy-MM-dd');
+  const saved = cache.get(cacheKey);
+  if (saved) return JSON.parse(saved);
+  const response = UrlFetchApp.fetch('https://calendar.google.com/calendar/ical/'+encodeURIComponent(OFA_CALENDAR_ID)+'/public/basic.ics',{muteHttpExceptions:true,followRedirects:false});
+  const ics = response.getContentText();
+  if (response.getResponseCode() !== 200 || !ics.includes('BEGIN:VCALENDAR')) throw new Error('Google public event data is unavailable. Enable public viewing of event details on the gym calendar.');
+  if (ics.length &gt; 3000000) throw new Error('The public calendar is too large for this feed. Use a separate gym-events calendar.');
+  const metadata = publicMetadata_(ics);
+  const calendar = CalendarApp.getCalendarById(OFA_CALENDAR_ID);
+  if (!calendar) throw new Error('The script owner cannot read the configured gym calendar. Use its owner account.');
+  const calendarZone = calendar.getTimeZone();
+  const month = Utilities.formatDate(new Date(),OFA_TIME_ZONE,'yyyy-MM')+'-01';
+  const first = Utilities.parseDate(month,OFA_TIME_ZONE,'yyyy-MM-dd');
+  const from = new Date(first.getTime()-8*86400000), to = new Date(first.getTime()+104*86400000);
+  const instances = calendar.getEvents(from,to).sort((a,b)=&gt;a.getStartTime()-b.getStartTime());
+  const events = [];
+  for (let i=0; i&lt;instances.length &amp;&amp; events.length&lt;500; i++) {
+    const instance = instances[i], records = metadata[instance.getId()];
+    const visibility = instance.getVisibility();
+    if (visibility === CalendarApp.Visibility.PRIVATE || visibility === CalendarApp.Visibility.CONFIDENTIAL) continue;
+    if (!records) continue; // Nothing owner-only is published.
+    const start = instance.getStartTime(), end = instance.getEndTime();
+    const master = records.find(record=&gt;!record['RECURRENCE-ID']);
+    const override = records.find(record=&gt;record['RECURRENCE-ID'] &amp;&amp; icsDate_(record.DTSTART,record._startZone || calendarZone) === start.getTime());
+    // A detached recurring instance must match its own public DTSTART.
+    const details = override ? Object.assign({},master || {},override) : master;
+    if (!details || details.STATUS === 'CANCELLED' || /^(PRIVATE|CONFIDENTIAL)$/.test(details.CLASS || '')) continue;
+    const allDay = instance.isAllDayEvent();
+    events.push({
+      id:instance.getId()+'_'+start.toISOString(),
+      start:allDay ? Utilities.formatDate(start,calendarZone,'yyyy-MM-dd') : start.toISOString(),
+      end:allDay ? Utilities.formatDate(end,calendarZone,'yyyy-MM-dd') : end.toISOString(),
+      allDay:allDay,
+      title:details.SUMMARY || 'Gym event',detail:details.DESCRIPTION || '',location:details.LOCATION || ''
+    });
+  }
+  const result = {ok:true,version:1,calendarId:OFA_CALENDAR_ID,timeZone:calendarZone,generatedAt:new Date().toISOString(),windowStart:from.toISOString(),windowEnd:to.toISOString(),truncated:events.length===500,events:events};
+  const json = JSON.stringify(result);
+  if (json.length &lt; 45000) {try{cache.put(cacheKey,json,60);}catch(_){/* Cache is optional. */}}
+  return result;
+}
+
+// Unfold iCalendar text and read only public VEVENT metadata, not alarms.
+function publicMetadata_(ics) {
+  const lines = ics.replace(/\r?\n[ \t]/g,'').split(/\r?\n/), result = Object.create(null);
+  let event = null, depth = 0;
+  lines.forEach(line=&gt;{
+    if (line === 'BEGIN:VEVENT') {event={};depth=1;return;}
+    if (!event) return;
+    if (line.startsWith('BEGIN:')) {depth++;return;}
+    if (line === 'END:VEVENT') {
+      if (event.UID) {if(!result[event.UID])result[event.UID]=[];result[event.UID].push(event);}
+      event=null;depth=0;return;
+    }
+    if (line.startsWith('END:')) {depth--;return;}
+    if (depth !== 1) return;
+    let colon=-1,quoted=false;
+    for(let i=0;i&lt;line.length;i++){if(line[i]==='"')quoted=!quoted;if(line[i]===':'&amp;&amp;!quoted){colon=i;break;}}
+    if(colon&lt;0)return;
+    const header=line.slice(0,colon),name=header.split(';')[0].toUpperCase();
+    if(!['UID','SUMMARY','DESCRIPTION','LOCATION','CLASS','STATUS','DTSTART','RECURRENCE-ID'].includes(name))return;
+    event[name]=line.slice(colon+1).replace(/\\([nN,;\\])/g,(_,letter)=&gt;/[nN]/.test(letter)?'\n':letter);
+    if(name==='DTSTART'){const tz=header.match(/(?:^|;)TZID=(?:"([^"]+)"|([^;]+))/i);event._startZone=tz?(tz[1]||tz[2]):'';}
+  });
+  return result;
+}
+
+function icsDate_(value,zone) {
+  if(!value)return NaN;
+  try {
+    if(/^\d{8}$/.test(value))return Utilities.parseDate(value,zone,'yyyyMMdd').getTime();
+    if(/^\d{8}T\d{6}Z$/.test(value))return Date.parse(value.replace(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/,'$1-$2-$3T$4:$5:$6Z'));
+    if(/^\d{8}T\d{6}$/.test(value))return Utilities.parseDate(value,zone,"yyyyMMdd'T'HHmmss").getTime();
+  }catch(_){return NaN;}
+  return NaN;
+}
+</textarea></details><p><a href="google-calendar-feed.gs" download>Download the script file</a></p></section>
+<section><h2>Set read-only permissions</h2><p>In the project's <strong>Project Settings</strong>, turn on the option to show <code>appsscript.json</code>. Open that file in the editor, replace its contents with the manifest below, and save.</p><p>This sets Edmonton time and requests calendar read access plus permission to fetch Google's public feed. The code has no event-writing function. Titles, descriptions and locations come only from the public iCal feed; private or confidential events are excluded.</p><button type="button" data-copy="manifestCode">Copy read-only manifest</button><p class="copy-status" id="manifestCodeStatus" role="status"></p><details><summary>View the manifest</summary><textarea id="manifestCode" readonly spellcheck="false" aria-label="Apps Script manifest">{
+  "timeZone": "America/Edmonton",
+  "runtimeVersion": "V8",
+  "exceptionLogging": "STACKDRIVER",
+  "oauthScopes": [
+    "https://www.googleapis.com/auth/calendar.readonly",
+    "https://www.googleapis.com/auth/script.external_request"
+  ]
+}
+</textarea></details></section>
+<section><h2>Deploy and connect</h2><ol><li>Choose <strong>Deploy → New deployment → Web app</strong>.</li><li>Set <strong>Execute as</strong> to <strong>Me</strong> and access to <strong>Anyone</strong> so the TV does not need to sign in. This publishes read-only public event data. Authorize your own project's requested read permissions.</li><li>Copy its <strong>Web app URL</strong>, ending in <code>/exec</code>.</li><li>In the board settings, choose <strong>Google events in the original gym theme</strong>. Paste the URL into <strong>Google event-feed URL</strong> and save.</li></ol><p>Send that Web app URL back here if you want it added to the downloadable board for you.</p><p class="note">Google Workspace policies can restrict anonymous web apps or public calendars. If your organisation blocks deployment, its administrator will need to allow an appropriate read-only integration.</p></section>
+<section><h2>How it updates</h2><p>The board checks every five minutes by default and keeps the last successful public update during a connection problem. Google may take extra time to publish changes to its public feed. The month marks all days of multi-day events; all-day events and Edmonton time are preserved. Google expands recurring events before the feed returns their occurrences.</p><p>Only Google events appear in the themed Google calendar. The three old local notices remain available under <strong>Local calendar</strong>. Ticker messages still use board settings. The left video and 15-second photo rotation continue independently.</p><p>The feed is read-only and publicly viewable. Keep private information out of the gym's public calendar. Do not use a secret iCal address.</p></section>
+<section><h2>Check the connection</h2><p>Opening your deployed <code>/exec</code> URL while signed out should return event data with <code>"ok":true</code>. An empty event list is valid if no public events fall in the current month or next several weeks.</p><p><strong>Not public:</strong> enable public viewing of event details on the gym calendar. <strong>No permission:</strong> deploy from its owner account and approve the manifest's read-only access. <strong>Old data:</strong> select <strong>Refresh saved calendar now</strong> on the board. After changing the script, update its deployment to a new version.</p></section>
+<footer>Google documentation: <a href="https://developers.google.com/apps-script/guides/web" target="_blank" rel="noopener noreferrer">Web app deployment</a> · <a href="https://developers.google.com/apps-script/guides/content" target="_blank" rel="noopener noreferrer">read-only content feeds</a> · <a href="https://support.google.com/calendar/answer/37083" target="_blank" rel="noopener noreferrer">public calendars</a>.</footer>
+</main><script>document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener('click',async()=>{const field=document.getElementById(button.dataset.copy),status=document.getElementById(button.dataset.copy+'Status');try{await navigator.clipboard.writeText(field.value);status.textContent='Copied. Paste this into your Google project.';}catch(_){field.closest('details').open=true;field.focus();field.select();status.textContent='Selected. Press Ctrl+C (or Command+C) to copy.';}}));</script></body></html>
+
+
