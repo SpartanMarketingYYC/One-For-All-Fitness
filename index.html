@@ -6,13 +6,13 @@
   <meta name="theme-color" content="#101113">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>One For All Fitness · The Board</title>
-  <link rel="stylesheet" href="board.css?v=11">
-  <script src="settings.js?v=11" defer></script>
-  <script src="calendar-source.js?v=11" defer></script>
-  <script src="calendar-data.js?v=11" defer></script>
-  <script src="four-week-calendar.js?v=11" defer></script>
-  <script src="news-feed.js?v=11" defer></script>
-  <script src="board.js?v=11" defer></script>
+  <link rel="stylesheet" href="board.css?v=12">
+  <script src="settings.js?v=12" defer></script>
+  <script src="calendar-source.js?v=12" defer></script>
+  <script src="calendar-data.js?v=12" defer></script>
+  <script src="four-week-calendar.js?v=12" defer></script>
+  <script src="news-feed.js?v=12" defer></script>
+  <script src="board.js?v=12" defer></script>
 </head>
 <body>
   <main class="board">
@@ -60,7 +60,7 @@
   <dialog id="settingsDialog" aria-labelledby="settingsTitle">
     <form id="settingsForm">
       <div class="dialog-header"><div><p class="eyebrow">ONE FOR ALL FITNESS</p><h2 id="settingsTitle">Board settings</h2></div><button id="closeSettings" class="icon-button" type="button" aria-label="Close settings">✕</button></div>
-      <p class="settings-intro">Board v11. The gym is open 24/7. Changes save on this browser. Download settings to keep a portable copy.</p>
+      <p class="settings-intro">Board v12. The gym is open 24/7. Changes save on this browser. Download settings to keep a portable copy.</p>
       <fieldset><legend>Display</legend><div class="form-grid"><label>Time zone<input id="timeZone" placeholder="Blank = this device, or America/Edmonton"><span class="help">Clock and calendar use the same time zone.</span></label><label>Time format<select id="hour12"><option value="true">12 hour (AM / PM)</option><option value="false">24 hour</option></select></label><label>Right panel interval (seconds)<input id="rotationSeconds" type="number" min="5" max="300" required></label><label>Video footer headline<input id="headlineInput" maxlength="48" required></label></div></fieldset>
       <fieldset><legend>Continuous video</legend><div class="form-grid"><label>Video type<select id="videoType"><option value="local">Local / direct video file</option><option value="youtube">YouTube</option><option value="embed">Other embed</option></select></label><label>Picture fit<select id="videoFit"><option value="cover">Fill frame (crop edges)</option><option value="contain">Show entire video</option></select></label></div><label>Video file path, YouTube link / ID, or embed URL<input id="videoSource" required placeholder="assets/my-video.mp4"></label><p class="help">Local: put an MP4 or WebM in assets and enter assets/filename.mp4. YouTube: paste a video link or ID. Other embed: paste the player's https:// URL, not iframe code. YouTube and online calendars need internet; serve this folder over HTTP for YouTube (see README).</p><label class="check"><input id="videoMuted" type="checkbox"> Start muted (recommended for automatic playback)</label><label>Small video label<input id="videoTitle" maxlength="45" placeholder="TRAINING FILM"></label><p class="help">Changing only the right panel never reloads the video.</p></fieldset>
       <fieldset id="calendarSettings"><legend>Calendar &amp; staff updates</legend>
@@ -81,6 +81,7 @@
   </dialog>
 </body>
 </html>
+
 
 
 

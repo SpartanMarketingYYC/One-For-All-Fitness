@@ -1,4 +1,4 @@
-ONE FOR ALL FITNESS — GITHUB PAGES BOARD v11
+ONE FOR ALL FITNESS — GITHUB PAGES BOARD v12
 ============================================
 
 UPLOAD TO GITHUB
@@ -96,13 +96,10 @@ Download settings.js creates a portable backup, including unsaved form edits.
 To distribute changes to all displays, update settings.js in the repository;
 each display with browser overrides must restore supplied defaults to use it.
 
-GOOGLE CALENDAR CONNECTION STILL REQUIRED
+GOOGLE CALENDAR CONNECTED
 Calendar ID: oneforallfitnessyyc@gmail.com.
-The custom four-week design needs an event-feed URL; the calendar embed link
-alone does not supply event data. Open themed-calendar-setup.html, deploy the
-included read-only Apps Script in the calendar owner's account, then paste its
-/exec Web app URL into Google event-feed URL in board settings.
-No Google feed has been deployed here and live Google events remain unverified.
+The supplied settings now include the owner-deployed public event-feed URL.
+The live feed was verified on November 27, 2026. It includes END OF BLACK FRIDAY PROMO on December 1, 2026.
 Staff edit events in Google Calendar on their devices. The board checks every
 five minutes without reloading the video. staff.html explains daily editing.
 The feed exports public details only and excludes private/confidential events.
@@ -133,4 +130,15 @@ The supplied transparent chrome/red logo sits on cracked stone. All three
 promotional images are unmodified. No AI/demo badges are displayed.
 Optional local media remains in assets for the local/direct-video settings.
 The silent training-loop.webm is a gym-image motion loop, not filmed training.
+
+
+V12 CONNECTION UPDATE
+The calendar feed is preconfigured. Displays with v11 or older settings and an
+empty feed field automatically receive it while keeping other preferences.
+Existing nonempty feed URLs are preserved. No further Apps Script deployment
+is needed. The included guide is available for future maintenance.
+To update an existing GitHub upload, replace index.html, board.js, settings.js,
+README.txt, staff.html and themed-calendar-setup.html from the Update ZIP.
+Keep all existing assets and other JavaScript files. Refresh with Ctrl+F5.
+The separate full GitHub ZIP includes every website file and asset.
 

@@ -50,6 +50,14 @@
       config.photos = clone(defaults.photos);
       config.news = clone(defaults.news);
     }
+    // Connect the owner's feed when an older display still has an empty feed field.
+    if ((stored.contentRevision || 1) < 12) {
+      config.contentRevision = 12;
+      if (!config.calendar.feedUrl && config.calendar.googleCalendar === defaults.calendar.googleCalendar) {
+        config.calendar.feedUrl = defaults.calendar.feedUrl;
+        config.calendar.mode = "google";
+      }
+    }
   }
   delete config.demoMode;
   delete config.calendar.demoEvents;

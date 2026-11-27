@@ -5,7 +5,7 @@
  * No installation, build process, API key, or internet is needed for local playback.
  */
 window.BOARD_CONFIG = {
-  contentRevision: 11,
+  contentRevision: 12,
   timeZone: "America/Edmonton",  // Clock and calendar use the supplied time zone
   hour12: true,
   rotationSeconds: 15,
@@ -20,7 +20,7 @@ window.BOARD_CONFIG = {
   calendar: {
     mode: "google",              // Staff manage this calendar in Google Calendar
     googleCalendar: "oneforallfitnessyyc@gmail.com",
-    feedUrl: "",                 // Paste your deployed read-only Google feed URL; see themed-calendar-setup.html
+    feedUrl: "https://script.google.com/macros/s/AKfycbxGQIR-7IcTU06faRQtL1Ur3WaUwr05cTvIy3XPvH7zu_na2zFA2TrBHrfg2DA38rky/exec", // Connected public gym event feed
     googleView: "AGENDA",        // Standard Google widget only: "AGENDA", "MONTH", or "WEEK"
     refreshMinutes: 5,            // Reload only the calendar; the video continues
     embedUrl: "",
