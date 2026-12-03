@@ -1,4 +1,4 @@
-ONE FOR ALL FITNESS — GITHUB PAGES BOARD v13
+ONE FOR ALL FITNESS — GITHUB PAGES BOARD v14
 ============================================
 
 UPLOAD TO GITHUB
@@ -63,23 +63,20 @@ The calendar shows 28 days: the current Monday–Sunday week and the following
 three weeks. It advances automatically as the week changes, using the selected
 gym time zone. A date-range heading and month labels make month/year boundaries
 clear. Today is red; the current week is highlighted.
-Each date has an event marker and a + count for additional events. A large notes
-area below the grid shows the selected event's date, time, title, location and
-notes automatically, so reading the notes does not require clicking the TV.
-Text scales with the actual calendar panel: approximately 20px notes at 1080p
-and 41px notes at 4K in the standard landscape layout. The calendar receives
-slightly more horizontal space while the uninterrupted video stays on the left.
-Long notes are split into readable pages. Every seven seconds the notes advance
-to the next page, then the next event. Notes pause during ads and resume where
-they left off when the calendar returns. The 15-second four-view rotation stays
-in place. Pause rotation pauses automatic notes, too. Previous/Next browse the
-notes manually; Full details or clicking an event opens the full text.
-Paragraph breaks are preserved; event descriptions support up to 10,000
-characters. The old 600-character description limit has been removed.
-At compact landscape sizes the grid uses event markers so the notes stay large.
-Phone layouts provide more calendar height and remain vertically scrollable.
-The compact GYM OPEN badge always says 24/7. The clock uses America/Edmonton
-internally without a city label next to it.
+Each event's title, location and notes appear inside its date box. The four-week
+grid fills the remaining calendar panel below a compact date-range heading.
+The separate red notes panel and on-screen Google update timestamp are removed.
+Google connection status and update times remain available in Settings.
+Event text is measured against its date box and resized to fit. Titles wrap;
+notes keep their paragraph breaks. Text grows on larger displays. If a long
+description cannot fit at a readable size, its text continues automatically in
+the SAME date box, every seven seconds. Multiple events on one date cycle in
+that box as well. A + count opens all events on the date. Clicking an event
+opens its full details. No separate banner or notes-placeholder text is shown.
+Text progression pauses during ads or while rotation is paused, then resumes.
+The normal 15-second calendar/three-ad cycle and uninterrupted video continue.
+The compact GYM OPEN badge says 24/7. The clock uses America/Edmonton internally
+without a city label next to it.
 
 ESPN SPORTS TICKER — NOW WORKS ON STATIC HOSTING
 The ticker reads https://www.espn.com/espn/rss/news directly in the browser,
@@ -143,21 +140,12 @@ Optional local media remains in assets for the local/direct-video settings.
 The silent training-loop.webm is a gym-image motion loop, not filmed training.
 
 
-V12 CONNECTION UPDATE
-The calendar feed is preconfigured. Displays with v11 or older settings and an
-empty feed field automatically receive it while keeping other preferences.
-Existing nonempty feed URLs are preserved. No further Apps Script deployment
-is needed. The included guide is available for future maintenance.
-To update an existing GitHub upload, replace index.html, board.js, settings.js,
-README.txt, staff.html and themed-calendar-setup.html from the Update ZIP.
-Keep all existing assets and other JavaScript files. Refresh with Ctrl+F5.
-The separate full GitHub ZIP includes every website file and asset.
 
-
-V13 READABILITY UPDATE
-Upload all nine replacement files from One-For-All-Fitness-Readability-Update-v13.zip
+V14 CALENDAR FIT UPDATE
+Upload all nine replacement files from One-For-All-Fitness-Calendar-Fit-v14.zip
 to the root of the existing GitHub repository. Keep the assets folder and other
-files. After GitHub publishes the changes, refresh the board with Ctrl+F5.
+files. After GitHub publishes the update, refresh the board with Ctrl+F5.
 Existing calendar feed, video, ads, ticker and browser preferences are retained.
-The full GitHub v13 ZIP is also available for a fresh upload.
+The full GitHub v14 ZIP is also available for a fresh upload.
+
 

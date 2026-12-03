@@ -59,6 +59,7 @@
       }
     }
     if ((stored.contentRevision || 1) < 13) config.contentRevision = 13;
+    if ((stored.contentRevision || 1) < 14) config.contentRevision = 14;
   }
   delete config.demoMode;
   delete config.calendar.demoEvents;
@@ -214,22 +215,6 @@
     host.classList.toggle("google-themed",themedGoogle);
     const today = dateParts(); calendarEvents = getEvents();
     window.BoardFourWeekCalendar.render(host,{today,events:calendarEvents,notices,formatTime:formatEventTime});
-    if (themedGoogle) {
-      const status=element("div","calendar-sync");
-      if(!config.calendar.feedUrl){
-        const setup=element("button","calendar-setup-link","Connect Google events");setup.type="button";setup.addEventListener("click",()=>{openSettings();$("calendarSettings").scrollIntoView({block:"start"});});status.append(setup);
-      } else {
-        let message="Google Calendar";
-        if(googleEvents.lastSuccess){
-          const stampOptions=googleEvents.error && Date.now()-googleEvents.lastSuccess>86400000 ? {month:"short",day:"numeric",hour:"numeric",minute:"2-digit",hour12:config.hour12} : {hour:"numeric",minute:"2-digit",hour12:config.hour12};
-          const time=new Intl.DateTimeFormat("en-US",{...zoneOptions(),...stampOptions}).format(new Date(googleEvents.lastSuccess));
-          message=googleEvents.error ? `Saved Google events · last update ${time}` : `Google Calendar · updated ${time}`;
-        } else message=googleEvents.loading ? "Connecting to Google events…" : "Calendar update needed";
-        if(googleEvents.truncated)message+=" · Event limit reached";
-        status.append(element("span","",message));
-      }
-      host.append(status);
-    }
   }
   function requestCalendarReload(src = calendarFrameSource) {
     if (!src) return false;

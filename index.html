@@ -6,13 +6,13 @@
   <meta name="theme-color" content="#101113">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>One For All Fitness · The Board</title>
-  <link rel="stylesheet" href="board.css?v=13">
-  <script src="settings.js?v=13" defer></script>
-  <script src="calendar-source.js?v=13" defer></script>
-  <script src="calendar-data.js?v=13" defer></script>
-  <script src="four-week-calendar.js?v=13" defer></script>
-  <script src="news-feed.js?v=13" defer></script>
-  <script src="board.js?v=13" defer></script>
+  <link rel="stylesheet" href="board.css?v=14">
+  <script src="settings.js?v=14" defer></script>
+  <script src="calendar-source.js?v=14" defer></script>
+  <script src="calendar-data.js?v=14" defer></script>
+  <script src="four-week-calendar.js?v=14" defer></script>
+  <script src="news-feed.js?v=14" defer></script>
+  <script src="board.js?v=14" defer></script>
 </head>
 <body>
   <main class="board">
@@ -60,14 +60,14 @@
   <dialog id="settingsDialog" aria-labelledby="settingsTitle">
     <form id="settingsForm">
       <div class="dialog-header"><div><p class="eyebrow">ONE FOR ALL FITNESS</p><h2 id="settingsTitle">Board settings</h2></div><button id="closeSettings" class="icon-button" type="button" aria-label="Close settings">✕</button></div>
-      <p class="settings-intro">Board v13. The gym is open 24/7. Changes save on this browser. Download settings to keep a portable copy.</p>
+      <p class="settings-intro">Board v14. The gym is open 24/7. Changes save on this browser. Download settings to keep a portable copy.</p>
       <fieldset><legend>Display</legend><div class="form-grid"><label>Time zone<input id="timeZone" placeholder="Blank = this device, or America/Edmonton"><span class="help">Clock and calendar use the same time zone.</span></label><label>Time format<select id="hour12"><option value="true">12 hour (AM / PM)</option><option value="false">24 hour</option></select></label><label>Right panel interval (seconds)<input id="rotationSeconds" type="number" min="5" max="300" required></label><label>Video footer headline<input id="headlineInput" maxlength="48" required></label></div></fieldset>
       <fieldset><legend>Continuous video</legend><div class="form-grid"><label>Video type<select id="videoType"><option value="local">Local / direct video file</option><option value="youtube">YouTube</option><option value="embed">Other embed</option></select></label><label>Picture fit<select id="videoFit"><option value="cover">Fill frame (crop edges)</option><option value="contain">Show entire video</option></select></label></div><label>Video file path, YouTube link / ID, or embed URL<input id="videoSource" required placeholder="assets/my-video.mp4"></label><p class="help">Local: put an MP4 or WebM in assets and enter assets/filename.mp4. YouTube: paste a video link or ID. Other embed: paste the player's https:// URL, not iframe code. YouTube and online calendars need internet; serve this folder over HTTP for YouTube (see README).</p><label class="check"><input id="videoMuted" type="checkbox"> Start muted (recommended for automatic playback)</label><label>Small video label<input id="videoTitle" maxlength="45" placeholder="TRAINING FILM"></label><p class="help">Changing only the right panel never reloads the video.</p></fieldset>
       <fieldset id="calendarSettings"><legend>Calendar &amp; staff updates</legend>
         <div class="calendar-setup-intro"><h3>Staff can manage events in Google Calendar</h3><p>Connect a shared gym calendar once on this display. Staff then sign in to Google Calendar on their own phones or computers to add, edit or delete events.</p><div class="calendar-actions"><a href="https://calendar.google.com/" target="_blank" rel="noopener noreferrer">Open Google Calendar</a><a href="staff.html" target="_blank" rel="noopener">Staff setup guide</a></div></div>
         <label>Calendar source<select id="calendarMode"><option value="google">Google events in the original gym theme</option><option value="built-in">Local calendar &amp; notices (this browser only)</option><option value="google-embed">Google's standard calendar widget</option><option value="embed">Another online calendar embed</option></select></label>
         <div id="googleCalendarFields" hidden><label>Google Calendar ID or public/embed link<input id="googleCalendarInput" placeholder="your-gym@group.calendar.google.com" spellcheck="false"></label><p class="help">Your calendar is oneforallfitnessyyc@gmail.com. Staff continue editing it in Google Calendar.</p></div>
-        <div id="googleFeedFields" hidden><div class="calendar-setup-intro"><h3>Original theme, live Google events</h3><p>The current week and next three weeks appear above a large, automatically paged event-notes area. Calendar text scales with the panel. The connected read-only feed supplies Google event details.</p><div class="calendar-actions"><a href="themed-calendar-setup.html" target="_blank" rel="noopener">Set up the Google event feed</a></div></div><label>Google event-feed URL<input id="googleFeedUrl" placeholder="https://script.google.com/macros/s/…/exec" spellcheck="false"></label><p class="help">Paste the Web app URL from your own feed deployment. Your calendar embed link cannot provide data for this custom layout. No API key is required. The feed exports public event details only.</p></div>
+        <div id="googleFeedFields" hidden><div class="calendar-setup-intro"><h3>Original theme, live Google events</h3><p>All four weeks fill the calendar panel. Event titles and notes resize and wrap inside each date box. The connected read-only feed supplies Google event details.</p><div class="calendar-actions"><a href="themed-calendar-setup.html" target="_blank" rel="noopener">Set up the Google event feed</a></div></div><label>Google event-feed URL<input id="googleFeedUrl" placeholder="https://script.google.com/macros/s/…/exec" spellcheck="false"></label><p class="help">Paste the Web app URL from your own feed deployment. Your calendar embed link cannot provide data for this custom layout. No API key is required. The feed exports public event details only.</p></div>
         <div id="googleEmbedFields" hidden><label>Display view<select id="googleCalendarView"><option value="AGENDA">Upcoming events</option><option value="MONTH">Month</option><option value="WEEK">Week</option></select></label><p class="help">This alternative shows Google's own calendar interface instead of the gym theme.</p></div>
         <div id="otherCalendarFields" hidden><label>Calendar embed URL<input id="calendarUrl" placeholder="https://your-calendar-provider/embed" spellcheck="false"></label><p class="help">Paste the calendar provider's actual player/embed URL. The provider must permit embedding and allow the display to view the calendar.</p></div>
         <div id="onlineCalendarFields" hidden><label>Check for updates every (minutes)<input id="calendarRefreshMinutes" type="number" min="1" max="60" value="5"></label><p class="help">Only calendar data refreshes; the video keeps playing. The original theme retains the last successful update if the connection drops. Google may take additional time to publish changes.</p><button id="reloadCalendar" type="button" class="secondary">Refresh saved calendar now</button><p id="calendarConnectionStatus" class="calendar-status" role="status"></p><p class="help">Staff editing rights and public event visibility are managed in Google Calendar.</p></div>
@@ -81,6 +81,7 @@
   </dialog>
 </body>
 </html>
+
 
 
 
