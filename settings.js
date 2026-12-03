@@ -5,7 +5,7 @@
  * No installation, build process, API key, or internet is needed for local playback.
  */
 window.BOARD_CONFIG = {
-  contentRevision: 12,
+  contentRevision: 13,
   timeZone: "America/Edmonton",  // Clock and calendar use the supplied time zone
   hour12: true,
   rotationSeconds: 15,

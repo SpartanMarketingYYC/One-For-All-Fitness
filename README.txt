@@ -1,4 +1,4 @@
-ONE FOR ALL FITNESS — GITHUB PAGES BOARD v12
+ONE FOR ALL FITNESS — GITHUB PAGES BOARD v13
 ============================================
 
 UPLOAD TO GITHUB
@@ -63,12 +63,23 @@ The calendar shows 28 days: the current Monday–Sunday week and the following
 three weeks. It advances automatically as the week changes, using the selected
 gym time zone. A date-range heading and month labels make month/year boundaries
 clear. Today is red; the current week is highlighted.
-Each date shows up to two event boxes. Click a box for full time, title,
-description, location and dates. A + count opens all events on a busy day.
-Multi-day events appear on each occupied date. Event details pause rotation.
-On smaller screens, shorter event titles fit the boxes; full details remain
-available by clicking. The compact GYM OPEN badge always says 24/7.
-The clock uses America/Edmonton internally without a city label next to it.
+Each date has an event marker and a + count for additional events. A large notes
+area below the grid shows the selected event's date, time, title, location and
+notes automatically, so reading the notes does not require clicking the TV.
+Text scales with the actual calendar panel: approximately 20px notes at 1080p
+and 41px notes at 4K in the standard landscape layout. The calendar receives
+slightly more horizontal space while the uninterrupted video stays on the left.
+Long notes are split into readable pages. Every seven seconds the notes advance
+to the next page, then the next event. Notes pause during ads and resume where
+they left off when the calendar returns. The 15-second four-view rotation stays
+in place. Pause rotation pauses automatic notes, too. Previous/Next browse the
+notes manually; Full details or clicking an event opens the full text.
+Paragraph breaks are preserved; event descriptions support up to 10,000
+characters. The old 600-character description limit has been removed.
+At compact landscape sizes the grid uses event markers so the notes stay large.
+Phone layouts provide more calendar height and remain vertically scrollable.
+The compact GYM OPEN badge always says 24/7. The clock uses America/Edmonton
+internally without a city label next to it.
 
 ESPN SPORTS TICKER — NOW WORKS ON STATIC HOSTING
 The ticker reads https://www.espn.com/espn/rss/news directly in the browser,
@@ -141,4 +152,12 @@ To update an existing GitHub upload, replace index.html, board.js, settings.js,
 README.txt, staff.html and themed-calendar-setup.html from the Update ZIP.
 Keep all existing assets and other JavaScript files. Refresh with Ctrl+F5.
 The separate full GitHub ZIP includes every website file and asset.
+
+
+V13 READABILITY UPDATE
+Upload all nine replacement files from One-For-All-Fitness-Readability-Update-v13.zip
+to the root of the existing GitHub repository. Keep the assets folder and other
+files. After GitHub publishes the changes, refresh the board with Ctrl+F5.
+Existing calendar feed, video, ads, ticker and browser preferences are retained.
+The full GitHub v13 ZIP is also available for a fresh upload.
 

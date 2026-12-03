@@ -58,6 +58,7 @@
         config.calendar.mode = "google";
       }
     }
+    if ((stored.contentRevision || 1) < 13) config.contentRevision = 13;
   }
   delete config.demoMode;
   delete config.calendar.demoEvents;
@@ -316,6 +317,7 @@
   function updateRotation() {
     maybeRefreshCalendar();
     refreshNews();
+    window.BoardFourWeekCalendar.tick({active:activePanel==="calendar",paused});
     if($("eventDialog").open)return;
     const duration = config.rotationSeconds*1000;
     const elapsed = paused ? pausedElapsed : Date.now()-rotationStarted;

@@ -11,10 +11,11 @@
     url.search = ""; url.hash = "";
     return url.href;
   }
-  function plainText(value, limit = 600) {
-    const text = String(value || "").replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi," ").replace(/<br\s*\/?\s*>/gi," ").replace(/<[^>]*>/g," ");
+  function plainText(value, limit = 600, preserveLines = false) {
+    const text = String(value || "").replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi," ").replace(/<br\s*\/?\s*>/gi,preserveLines?"\n":" ").replace(/<\/(?:p|div|li|h[1-6])>/gi,preserveLines?"\n":" ").replace(/<[^>]*>/g," ");
     const decoder = document.createElement("textarea"); decoder.innerHTML = text;
-    return decoder.value.replace(/\s+/g," ").trim().slice(0,limit);
+    const decoded=preserveLines?decoder.value.replace(/\r\n?/g,"\n").replace(/[^\S\n]+/g," ").split("\n").map(line=>line.trim()).join("\n").replace(/\n{3,}/g,"\n\n"):decoder.value.replace(/\s+/g," ");
+    return decoded.trim().slice(0,limit);
   }
   function keyAt(instant, timeZone) {
     const parts = new Intl.DateTimeFormat("en-CA",{timeZone,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date(instant));
@@ -41,7 +42,7 @@
         const parts = new Intl.DateTimeFormat("en-GB",{timeZone,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date(startMs));
         time = `${parts.find(p=>p.type==="hour").value}:${parts.find(p=>p.type==="minute").value}`;
       }
-      return {id:String(item.id || ""),date,endDate,time,allDay,startMs,endMs,title:plainText(item.title,140) || "Gym event",detail:plainText(item.detail),location:plainText(item.location,180)};
+      return {id:String(item.id || ""),date,endDate,time,allDay,startMs,endMs,title:plainText(item.title,140) || "Gym event",detail:plainText(item.detail,10000,true),location:plainText(item.location,180)};
     }).sort((a,b)=>`${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
     const generatedAt = Date.parse(payload.generatedAt);
     if (!Number.isFinite(generatedAt)) throw new Error("The feed is missing its update time.");
