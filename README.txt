@@ -1,4 +1,4 @@
-ONE FOR ALL FITNESS — GITHUB PAGES BOARD v14
+ONE FOR ALL FITNESS — GITHUB PAGES BOARD v15
 ============================================
 
 UPLOAD TO GITHUB
@@ -67,7 +67,8 @@ Each event's title, location and notes appear inside its date box. The four-week
 grid fills the remaining calendar panel below a compact date-range heading.
 The separate red notes panel and on-screen Google update timestamp are removed.
 Google connection status and update times remain available in Settings.
-Event text is measured against its date box and resized to fit. Titles wrap;
+Event text now takes the largest fitting size from each date box's actual width
+AND height, rather than a capped 14–18px range. Titles wrap;
 notes keep their paragraph breaks. Text grows on larger displays. If a long
 description cannot fit at a readable size, its text continues automatically in
 the SAME date box, every seven seconds. Multiple events on one date cycle in
@@ -141,11 +142,14 @@ The silent training-loop.webm is a gym-image motion loop, not filmed training.
 
 
 
-V14 CALENDAR FIT UPDATE
-Upload all nine replacement files from One-For-All-Fitness-Calendar-Fit-v14.zip
-to the root of the existing GitHub repository. Keep the assets folder and other
-files. After GitHub publishes the update, refresh the board with Ctrl+F5.
-Existing calendar feed, video, ads, ticker and browser preferences are retained.
-The full GitHub v14 ZIP is also available for a fresh upload.
+
+V15 DATE TEXT SCALING UPDATE
+Upload the FOUR files from One-For-All-Fitness-Text-Scaling-v15.zip to the root
+of the existing GitHub repository, replacing files with matching names:
+index.html, board.css, four-week-calendar.js, README.txt.
+After GitHub publishes the changes, refresh the live board with Ctrl+F5.
+The update changes rendering only; existing settings and assets are retained.
+The settings dialog identifies Board v15 after this update.
+The full GitHub v15 ZIP is also available for a fresh upload.
 
 

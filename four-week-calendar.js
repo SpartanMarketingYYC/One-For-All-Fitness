@@ -48,7 +48,7 @@
     if(boundary>chunk.length/2)best=Array.from(chunk.slice(0,boundary+1)).length;
     item.end=item.start+best;paint(item,item.start,item.end);
   }
-  function prepare(item,scale) {
+  function prepare(item) {
     const event=item.events[item.eventIndex];
     const notes=[event.location,event.detail].filter(Boolean).join("\n");
     const raw=event.title+(notes?"\n"+notes:"");
@@ -58,7 +58,12 @@
     item.time.textContent=time;item.time.hidden=!time;
     item.button.title=[view.formatTime(event.time),event.title,event.location,event.detail].filter(Boolean).join(" · ");
     item.button.setAttribute("aria-label",event.title+". Open full details for "+label(item.date));
-    let low=Math.round(14*scale*10),high=Math.round(18*scale*10),best=low;
+    // Use this date's available space, rather than a fixed 14–18px font band.
+    const box=item.button.getBoundingClientRect();
+    const padding=getComputedStyle(item.button);
+    const innerHeight=Math.max(1,box.height-parseFloat(padding.paddingTop)-parseFloat(padding.paddingBottom)-2);
+    const preferredMinimum=notes?Math.max(14,Math.min(item.viewport.clientWidth/6.3,innerHeight/4.5)):14;
+    let low=Math.round(preferredMinimum*10),high=Math.round(Math.max(preferredMinimum,innerHeight)*10),best=low;
     while(low<=high){
       const candidate=Math.floor((low+high)/2);
       item.button.style.fontSize=(candidate/10)+"px";paint(item,0,item.characters.length);
@@ -71,8 +76,10 @@
     resizeFrame=0;if(!view||view.host.hidden||!view.host.isConnected)return;
     const rect=view.host.getBoundingClientRect();if(rect.width<1||rect.height<1)return;
     const scale=Math.max(1,Math.min(rect.width/940,rect.height/620));
-    view.host.style.setProperty("--calendar-scale",scale.toFixed(3));view.scale=scale;
-    view.cells.forEach(item=>prepare(item,scale));
+    view.host.style.setProperty("--calendar-scale",scale.toFixed(3));
+    const dateBox=view.host.querySelector(".day")?.getBoundingClientRect();
+    if(dateBox){const dayFont=Math.max(14,Math.min(dateBox.width*.15,dateBox.height*.16));view.host.style.setProperty("--calendar-day-font",dayFont.toFixed(2)+"px");}
+    view.cells.forEach(item=>prepare(item));
     view.host.dataset.layoutWidth=rect.width.toFixed(1);view.host.dataset.layoutHeight=rect.height.toFixed(1);
   }
   function requestLayout(){if(!resizeFrame)resizeFrame=requestAnimationFrame(layout);}
@@ -83,7 +90,7 @@
       if(elapsed>=7000){
         view.cells.forEach(item=>{
           if(item.end<item.characters.length){item.start=item.end;showPage(item);}
-          else if(item.events.length>1||item.start>0){item.eventIndex=(item.eventIndex+1)%item.events.length;item.start=0;item.raw="";prepare(item,view.scale);}
+          else if(item.events.length>1||item.start>0){item.eventIndex=(item.eventIndex+1)%item.events.length;item.start=0;item.raw="";prepare(item);}
         });
         elapsed=0;
       }
@@ -125,11 +132,14 @@
     }
     host.append(grid);
     if(notices.length){const button=el("button","month-notices","Scheduled gym notices ("+notices.length+")");button.type="button";button.addEventListener("click",()=>details(null,[],formatTime,notices));host.append(button);}
-    view={host,cells,formatTime,scale:1,observer:null};
-    if(window.ResizeObserver){view.observer=new ResizeObserver(requestLayout);view.observer.observe(host);}
+    view={host,cells,formatTime,observer:null};
+    if(window.ResizeObserver){view.observer=new ResizeObserver(requestLayout);view.observer.observe(host);const firstDate=grid.querySelector(".day");if(firstDate)view.observer.observe(firstDate);cells.forEach(item=>view.observer.observe(item.button));}
     requestLayout();
   }
   window.addEventListener("resize",requestLayout);
-  window.BoardFourWeekCalendar=Object.freeze({render,range,tick});
+  window.visualViewport?.addEventListener("resize",requestLayout);
+  if(document.fonts?.ready)document.fonts.ready.then(requestLayout);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)requestLayout();});
+  window.BoardFourWeekCalendar=Object.freeze({version:15,render,range,tick});
 })();
 
