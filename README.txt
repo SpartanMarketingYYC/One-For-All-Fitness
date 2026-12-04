@@ -1,4 +1,4 @@
-ONE FOR ALL FITNESS — GITHUB PAGES BOARD v15
+ONE FOR ALL FITNESS — GITHUB PAGES BOARD v16
 ============================================
 
 UPLOAD TO GITHUB
@@ -58,12 +58,12 @@ The three supplied ads are included unchanged and display in full, without
 caption or gradient overlays covering their artwork.
 Pause affects only the right-side rotation. The video remains mounted.
 
-CURRENT WEEK + NEXT THREE WEEKS
-The calendar shows 28 days: the current Monday–Sunday week and the following
-three weeks. It advances automatically as the week changes, using the selected
+THIS WEEK + NEXT WEEK
+The calendar shows 14 days: the current Monday–Sunday week and the next week.
+It advances automatically as the week changes, using the selected
 gym time zone. A date-range heading and month labels make month/year boundaries
 clear. Today is red; the current week is highlighted.
-Each event's title, location and notes appear inside its date box. The four-week
+Each event's title, location and notes appear inside its date box. The two-week
 grid fills the remaining calendar panel below a compact date-range heading.
 The separate red notes panel and on-screen Google update timestamp are removed.
 Google connection status and update times remain available in Settings.
@@ -114,7 +114,7 @@ five minutes without reloading the video. staff.html explains daily editing.
 The feed exports public details only and excludes private/confidential events.
 It never edits Google Calendar. Failed refreshes retain a saved update, labelled
 with its time; startup ignores calendar snapshots older than seven days.
-The supplied event-feed date window covers the complete four-week grid.
+The supplied event-feed date window covers the complete two-week grid.
 
 Local calendar mode keeps the supplied challenge, meet-month and newsletter
 notices accessible through Scheduled gym notices. No specific meet dates or
@@ -143,13 +143,16 @@ The silent training-loop.webm is a gym-image motion loop, not filmed training.
 
 
 
-V15 DATE TEXT SCALING UPDATE
-Upload the FOUR files from One-For-All-Fitness-Text-Scaling-v15.zip to the root
-of the existing GitHub repository, replacing files with matching names:
-index.html, board.css, four-week-calendar.js, README.txt.
-After GitHub publishes the changes, refresh the live board with Ctrl+F5.
-The update changes rendering only; existing settings and assets are retained.
-The settings dialog identifies Board v15 after this update.
-The full GitHub v15 ZIP is also available for a fresh upload.
+
+V16 TWO-WEEK UPDATE
+Upload all SIX files from One-For-All-Fitness-Two-Week-v16.zip to the root of
+the existing GitHub repository, replacing files with matching names.
+After GitHub publishes the update, refresh with Ctrl+F5. Settings shows Board v16.
+The layout has two rows (14 dates), giving each date roughly twice the height.
+The promo title measured about 32px at 1080p, compared with 20px in the four-week
+view. Your Google feed, video, three ads, ESPN ticker and images carry over.
+Keep the provided filenames, including four-week-calendar.js; that file now
+renders the two-week view. No Google Apps Script redeployment is needed.
+The full GitHub v16 ZIP is available for a fresh upload.
 
 

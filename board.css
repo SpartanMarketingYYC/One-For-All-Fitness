@@ -63,7 +63,7 @@ dialog{background:#15161b;color:#eee;border:1px solid #555760;border-top:3px sol
 .cell-event-time{font-size:max(12px,.78em);line-height:1.1;color:#ffb5b8;flex:none;margin-bottom:calc(2px * var(--calendar-scale))}
 .cell-event-viewport{flex:1;min-height:0;min-width:0;overflow:hidden}
 .cell-event-body{display:flow-root;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;line-height:1.17}
-.cell-event-title{font:inherit;font-weight:750;margin:0;color:#fff}
+.cell-event-title{font:inherit;font-weight:750;margin:0;color:#fff;overflow-wrap:normal;word-break:normal}
 .cell-event-notes{font:inherit;font-weight:400;margin:calc(3px * var(--calendar-scale)) 0 0;color:#d5d8e2}
 .cell-event-title:empty,.cell-event-notes:empty{display:none}
 #builtInCalendar.calendar-boxes .month-notices{font-size:calc(14px * var(--calendar-scale));margin:0}

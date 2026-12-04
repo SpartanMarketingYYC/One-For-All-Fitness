@@ -1,4 +1,4 @@
-/* Four full-height weeks. Event text fits and, when necessary, pages inside its date box. */
+/* This week and next week. Event text fits inside the two full-height rows. */
 (() => {
   "use strict";
   const el=(tag,cls,text)=>{const node=document.createElement(tag);node.className=cls;if(text!==undefined)node.textContent=text;return node;};
@@ -24,7 +24,7 @@
   function range(today) {
     const start=new Date(Date.UTC(today.year,today.month-1,today.day));
     start.setUTCDate(start.getUTCDate()-(start.getUTCDay()+6)%7);
-    const end=new Date(start);end.setUTCDate(end.getUTCDate()+27);
+    const end=new Date(start);end.setUTCDate(end.getUTCDate()+13);
     return {start,end};
   }
   function paint(item,start,end) {
@@ -32,7 +32,7 @@
     item.title.textContent=item.characters.slice(start,Math.min(end,boundary)).join("").trim();
     item.notes.textContent=item.characters.slice(Math.max(start,boundary+1),end).join("").trim();
   }
-  function fits(item) {return item.body.getBoundingClientRect().height<=item.viewport.clientHeight+.5;}
+  function fits(item) {return item.body.getBoundingClientRect().height<=item.viewport.clientHeight+.5&&item.body.scrollWidth<=item.viewport.clientWidth+1;}
   function showPage(item) {
     const total=item.characters.length;
     item.start=Math.max(0,Math.min(item.start,total-1));
@@ -105,13 +105,13 @@
     host.classList.add("month-calendar","four-week-calendar","calendar-boxes");
     host.classList.toggle("has-local-notices",Boolean(notices.length));
     const {start,end}=range(today),heading=el("div","calendar-title"),title=el("div","month-title");
-    title.append(el("h3","","NEXT 4 WEEKS"),el("span","week-range",new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"}).formatRange(start,end)));
+    title.append(el("h3","","NEXT 2 WEEKS"),el("span","week-range",new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"}).formatRange(start,end)));
     heading.append(title);host.append(heading);
-    const grid=el("div","calendar-grid");grid.setAttribute("role","grid");grid.setAttribute("aria-label","Current week and the next three weeks");
-    grid.style.gridTemplateRows="calc(25px * var(--calendar-scale, 1)) repeat(4,minmax(0,1fr))";
+    const grid=el("div","calendar-grid");grid.setAttribute("role","grid");grid.setAttribute("aria-label","Current week and next week");
+    grid.style.gridTemplateRows="calc(25px * var(--calendar-scale, 1)) repeat(2,minmax(0,1fr))";
     ["MON","TUE","WED","THU","FRI","SAT","SUN"].forEach(day=>{const node=el("div","weekday",day);node.setAttribute("role","columnheader");grid.append(node);});
     const cells=[];
-    for(let i=0;i<28;i++){
+    for(let i=0;i<14;i++){
       const date=new Date(start);date.setUTCDate(date.getUTCDate()+i);
       const dateKey=key(date),matches=events.filter(event=>event.date<=dateKey&&(event.endDate||event.date)>=dateKey);
       const cell=el("div","day"+(i<7?" current-week":"")+(dateKey===today.key?" today":""));
@@ -140,6 +140,6 @@
   window.visualViewport?.addEventListener("resize",requestLayout);
   if(document.fonts?.ready)document.fonts.ready.then(requestLayout);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)requestLayout();});
-  window.BoardFourWeekCalendar=Object.freeze({version:15,render,range,tick});
+  window.BoardFourWeekCalendar=Object.freeze({version:16,render,range,tick});
 })();
 
